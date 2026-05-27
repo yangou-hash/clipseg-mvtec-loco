@@ -17,6 +17,7 @@ from torch.optim.lr_scheduler import LambdaLR
 from contextlib import nullcontext
 from torch.utils.data import DataLoader
 
+from clipseg_conditioning import build_eval_conditional, build_training_conditional
 from general_utils import TrainingLogger, get_attribute, filter_args, log, training_config_from_cli_args
 
 
@@ -48,8 +49,8 @@ def validate(model, dataset, config):
             data_x = [x.cuda() if isinstance(x, torch.Tensor) else x for x in data_x]
             data_y = [x.cuda() if isinstance(x, torch.Tensor) else x for x in data_y]
 
-            prompts = model.sample_prompts(data_x[1], prompt_list=('a photo of a {}',))
-            pred, visual_q, _, _  = model(data_x[0], prompts, return_features=True)
+            cond = build_eval_conditional(model, data_x, config, prompt_mode="fixed")
+            pred, visual_q, _, _  = model(data_x[0], cond, return_features=True)
 
             if metric_class is not None:
                 metric.add([pred], data_y)
@@ -135,55 +136,8 @@ def main():
         while True:
             for data_x, data_y in data_loader:
 
-                # between caption and output feature.
-                # 1. Sample random captions
-                # 2. Check alignment with CLIP
-
-                # randomly mix text and visual support conditionals
-                if config.mix:
-
-                    assert config.mask.startswith('text_and')
-
-                    with autocast_fn():
-                        # data_x[1] = text label
-                        prompts = model.sample_prompts(data_x[1])
-
-                        # model.clip_model()
-
-                        text_cond = model.compute_conditional(prompts)
-                        if model.__class__.__name__ == 'CLIPDensePredTMasked':
-                            # when mask=='separate'
-                            visual_s_cond, _, _ = model.visual_forward_masked(data_x[2].cuda(), data_x[3].cuda())
-                        else:
-                            # data_x[2] = visual prompt
-                            visual_s_cond, _, _ = model.visual_forward(data_x[2].cuda())
-
-                    max_txt = config.mix_text_max if config.mix_text_max is not None else 1
-                    batch_size = text_cond.shape[0]
-
-                    # sample weights for each element in batch
-                    text_weights = torch.distributions.Uniform(config.mix_text_min, max_txt).sample((batch_size,))[:, None]
-                    text_weights = text_weights.cuda()
-
-                    if dataset.__class__.__name__ == 'PhraseCut':
-                        # give full weight to text where support_image is invalid
-                        visual_is_valid = data_x[4] if model.__class__.__name__ == 'CLIPDensePredTMasked' else data_x[3]
-                        text_weights = torch.max(text_weights[:,0], 1 - visual_is_valid.float().cuda()).unsqueeze(1)
-
-                    cond = text_cond * text_weights + visual_s_cond * (1 - text_weights)
-
-                else:
-                    # no mix
-                    
-                    if model.__class__.__name__ == 'CLIPDensePredTMasked':
-                        # compute conditional vector using CLIP masking
-                        with autocast_fn():
-                            assert config.mask == 'separate'
-                            cond, _, _ = model.visual_forward_masked(data_x[1].cuda(), data_x[2].cuda())
-                    else:
-                        cond = data_x[1]
-                        if isinstance(cond, torch.Tensor):
-                            cond = cond.cuda()
+                with autocast_fn():
+                    cond = build_training_conditional(model, data_x, config)
 
                 with autocast_fn():
                     visual_q = None

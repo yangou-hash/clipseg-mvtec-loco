@@ -1,0 +1,62 @@
+configuration:
+  batch_size: 16
+  optimizer: torch.optim.AdamW
+  lr: 0.0003
+
+  model: models.clipseg.CLIPDensePredTMasked
+  version: "ViT-B/16"
+  extract_layers: [3, 7, 9]
+  reduce_dim: 64
+  n_heads: 4
+  cond_layer: 0
+  complex_trans_conv: True
+
+  lr_scheduler: warmup_cosine
+  warmup: 500
+  max_iterations: 12000
+  val_interval: 400
+  checkpoint_iterations: [3000, 6000, 9000]
+
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  split: train
+  image_size: 352
+  mask: text_and_separate
+  with_visual: True
+  include_empty: True
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  min_component_area: 64
+
+  mix: True
+  mix_text_min: 0.2
+  mix_text_max: 0.8
+  prompt: shuffle+
+
+  loss: losses.mvtec_breakfast_losses.mvtec_breakfast_hybrid_loss
+  amp: True
+
+test_configuration_common:
+  test_dataset: same_as_training
+  metric: metrics.FixedIntervalMetrics
+  sigmoid: True
+  batch_size: 8
+  split: val
+  max_iterations: null
+  shuffle: False
+
+test_configuration:
+  - name: juice_val_text
+    mask: text
+
+columns:
+  [
+    name,
+    juice_val_text_fgiou_best,
+    juice_val_text_miou_best,
+    juice_val_text_fgiou_0.5,
+    duration,
+    date,
+  ]
+
+individual_configurations:
+  - { name: mvtec-juice-rd64-maskedmix-352 }

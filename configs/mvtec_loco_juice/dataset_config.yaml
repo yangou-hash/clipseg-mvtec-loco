@@ -1,0 +1,58 @@
+dataset_name: mvtec_loco_juice_bottle
+image_root: MVTec_LOCO_AD_512size/orig_512/juice_bottle
+mask_root: MVTec_LOCO_AD_seg_all/juice_bottle
+split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+background:
+  name: background
+  color: [0, 0, 0]
+
+# One-to-one color mapping: each color belongs to exactly one class.
+# Flavor-aware prompts are used instead of generic "upper label" / "liquid".
+classes:
+  - class_id: 1
+    name: bottle_cap
+    role: cap
+    prompt: purple bottle cap
+    color: [202, 24, 214]
+
+  - class_id: 2
+    name: lower_label
+    role: lower_label
+    prompt: lower rectangular bottle label
+    color: [207, 149, 84]
+
+  - class_id: 3
+    name: lemon_upper_label
+    role: upper_label
+    prompt: lemon flavor upper label
+    color: [204, 241, 227]
+
+  - class_id: 4
+    name: banana_upper_label
+    role: upper_label
+    prompt: banana flavor upper label
+    color: [112, 142, 18]
+
+  - class_id: 5
+    name: cherry_upper_label
+    role: upper_label
+    prompt: cherry flavor upper label
+    color: [254, 8, 23]
+
+  - class_id: 6
+    name: lemon_juice_liquid
+    role: liquid
+    prompt: lemon juice liquid in bottle body
+    color: [230, 192, 37]
+
+  - class_id: 7
+    name: banana_juice_liquid
+    role: liquid
+    prompt: banana juice liquid in bottle body
+    color: [241, 80, 68]
+
+  - class_id: 8
+    name: cherry_juice_liquid
+    role: liquid
+    prompt: cherry juice liquid in bottle body
+    color: [74, 127, 0]

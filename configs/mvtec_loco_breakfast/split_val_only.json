@@ -1,0 +1,512 @@
+{
+  "dataset": "MVTec_LOCO_AD_512size/breakfast_box",
+  "created_at_utc": "2026-04-08T08:49:33.820241+00:00",
+  "seed": 3407,
+  "val_ratio": 0.2,
+  "image_root": "MVTec_LOCO_AD_512size/orig_512/breakfast_box",
+  "mask_root": "MVTec_LOCO_AD_seg_all/breakfast_box",
+  "included_dirs": [
+    "train/good",
+    "validation/good",
+    "test/good",
+    "test/logical_anomalies"
+  ],
+  "excluded_dirs": [
+    "test/structural_anomalies"
+  ],
+  "num_total": 120,
+  "num_train": 0,
+  "num_val": 120,
+  "source_count_total": {
+    "good": 515,
+    "logical_anomalies": 83
+  },
+  "source_count_train": {},
+  "source_count_val": {
+    "logical_anomalies": 18,
+    "good": 102
+  },
+  "train": [],
+  "val": [
+    {
+      "path": "test/logical_anomalies/065.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/good/071.png",
+      "source": "good"
+    },
+    {
+      "path": "validation/good/043.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/014.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/236.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/347.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/316.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/057.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/195.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/004.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/015.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/004.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/181.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/079.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/good/033.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/119.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/063.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/053.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/300.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/056.png",
+      "source": "good"
+    },
+    {
+      "path": "validation/good/037.png",
+      "source": "good"
+    },
+    {
+      "path": "validation/good/001.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/089.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/009.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/213.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/131.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/088.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/088.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/002.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/237.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/072.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/156.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/031.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/002.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "validation/good/036.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/217.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/063.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/logical_anomalies/064.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/335.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/328.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/004.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "validation/good/039.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/064.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/081.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/017.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/good/049.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/001.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/317.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/104.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/188.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/185.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/257.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/013.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/good/060.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/026.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/good/067.png",
+      "source": "good"
+    },
+    {
+      "path": "validation/good/055.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/133.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/305.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/017.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/345.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/030.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/035.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/011.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "validation/good/009.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/164.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/175.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/058.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/266.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/032.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/246.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/330.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/020.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/110.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/128.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/108.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/052.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/282.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/158.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/030.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/092.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/315.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/075.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/082.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/047.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/070.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/037.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/061.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/180.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/329.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/199.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/136.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/008.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/233.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/101.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/306.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/097.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/289.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/083.png",
+      "source": "good"
+    },
+    {
+      "path": "validation/good/004.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/245.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/260.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/261.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/078.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/323.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/090.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/042.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/134.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/166.png",
+      "source": "good"
+    },
+    {
+      "path": "test/good/093.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/294.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/065.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/212.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/059.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "test/good/008.png",
+      "source": "good"
+    },
+    {
+      "path": "test/logical_anomalies/036.png",
+      "source": "logical_anomalies"
+    },
+    {
+      "path": "train/good/219.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/302.png",
+      "source": "good"
+    },
+    {
+      "path": "train/good/109.png",
+      "source": "good"
+    },
+    {
+      "path": "validation/good/003.png",
+      "source": "good"
+    }
+  ]
+}

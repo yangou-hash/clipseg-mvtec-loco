@@ -312,8 +312,9 @@ class CLIPDensePredT(CLIPDenseBase):
             self.trans_conv = nn.ConvTranspose2d(reduce_dim, 1, trans_conv_ks, stride=trans_conv_ks)
         else:
             assert trans_conv_ks[0] == trans_conv_ks[1]
+            assert trans_conv_ks[0] % 4 == 0
 
-            tp_kernels = (trans_conv_ks[0] // 4, trans_conv_ks[0] // 4)
+            tp_kernels = (4, trans_conv_ks[0] // 4)
 
             self.trans_conv = nn.Sequential(
                 nn.Conv2d(reduce_dim, reduce_dim, kernel_size=3, padding=1),
@@ -411,13 +412,14 @@ class CLIPDensePredTMasked(CLIPDensePredT):
 
     def __init__(self, version='ViT-B/32', extract_layers=(3, 6, 9), cond_layer=0, reduce_dim=128, n_heads=4, 
                  prompt='fixed', extra_blocks=0, reduce_cond=None, fix_shift=False, learn_trans_conv_only=False, 
-                 refine=None, limit_to_clip_only=False, upsample=False, add_calibration=False, n_tokens=None):
+                 refine=None, limit_to_clip_only=False, upsample=False, add_calibration=False, n_tokens=None,
+                 complex_trans_conv=False, trans_conv=None):
 
         super().__init__(version=version, extract_layers=extract_layers, cond_layer=cond_layer, reduce_dim=reduce_dim, 
                          n_heads=n_heads, prompt=prompt, extra_blocks=extra_blocks, reduce_cond=reduce_cond, 
                          fix_shift=fix_shift, learn_trans_conv_only=learn_trans_conv_only,
                          limit_to_clip_only=limit_to_clip_only, upsample=upsample, add_calibration=add_calibration,
-                         n_tokens=n_tokens)
+                         n_tokens=n_tokens, complex_trans_conv=complex_trans_conv, trans_conv=trans_conv)
 
     def visual_forward_masked(self, img_s, seg_s):
         return super().visual_forward(img_s, mask=('all', 'cls_token', seg_s))

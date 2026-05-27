@@ -1,0 +1,430 @@
+{
+  "schema": "splicing_connectors_logic_rules_v1",
+  "dataset_key": "splicing_connectors",
+  "dataset_config_path": "configs/mvtec_loco_splicing_connectors/dataset_config.yaml",
+  "quantiles": {
+    "area_low": 0.05,
+    "area_high": 0.95,
+    "position_low": 0.01,
+    "position_high": 0.99,
+    "component_low": 0.05,
+    "component_high": 0.95
+  },
+  "part_prompts": {
+    "two_clamp_left_terminal": "left terminal of the two-clamp splicing connector",
+    "two_clamp_right_terminal": "right terminal of the two-clamp splicing connector",
+    "two_clamp_wire": "wire connecting the two-clamp splicing connector",
+    "five_clamp_left_terminal": "left terminal of the five-clamp splicing connector",
+    "five_clamp_right_terminal": "right terminal of the five-clamp splicing connector",
+    "five_clamp_wire": "wire connecting the five-clamp splicing connector",
+    "three_clamp_left_terminal": "left terminal of the three-clamp splicing connector",
+    "three_clamp_right_terminal": "right terminal of the three-clamp splicing connector",
+    "three_clamp_wire": "wire connecting the three-clamp splicing connector"
+  },
+  "part_colors": {
+    "two_clamp_left_terminal": [
+      204,
+      241,
+      227
+    ],
+    "two_clamp_right_terminal": [
+      254,
+      8,
+      23
+    ],
+    "two_clamp_wire": [
+      112,
+      142,
+      18
+    ],
+    "five_clamp_left_terminal": [
+      207,
+      149,
+      84
+    ],
+    "five_clamp_right_terminal": [
+      230,
+      192,
+      37
+    ],
+    "five_clamp_wire": [
+      202,
+      24,
+      214
+    ],
+    "three_clamp_left_terminal": [
+      241,
+      80,
+      68
+    ],
+    "three_clamp_right_terminal": [
+      2,
+      81,
+      216
+    ],
+    "three_clamp_wire": [
+      74,
+      127,
+      0
+    ]
+  },
+  "part_rules": {
+    "two_clamp_left_terminal": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.375171035528183,
+        "max": 0.4110337197780609,
+        "median": 0.39685237407684326,
+        "mean": 0.3885035216808319,
+        "std": 0.05062378942966461,
+        "count": 179
+      }
+    },
+    "two_clamp_right_terminal": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.4058432877063751,
+        "max": 0.4384130835533142,
+        "median": 0.4154011905193329,
+        "mean": 0.42662501335144043,
+        "std": 0.05230582877993584,
+        "count": 179
+      }
+    },
+    "two_clamp_wire": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.1571158766746521,
+        "max": 0.20333561301231384,
+        "median": 0.18714234232902527,
+        "mean": 0.1848713904619217,
+        "std": 0.013446565717458725,
+        "count": 179
+      }
+    },
+    "three_clamp_left_terminal": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.4235017001628876,
+        "max": 0.4372890889644623,
+        "median": 0.43019169569015503,
+        "mean": 0.4298979938030243,
+        "std": 0.005504608619958162,
+        "count": 180
+      }
+    },
+    "three_clamp_right_terminal": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.4391256272792816,
+        "max": 0.4534071385860443,
+        "median": 0.4456719160079956,
+        "mean": 0.4461604952812195,
+        "std": 0.005633087828755379,
+        "count": 180
+      }
+    },
+    "three_clamp_wire": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.11210822314023972,
+        "max": 0.13310672342777252,
+        "median": 0.1245158463716507,
+        "mean": 0.12394144386053085,
+        "std": 0.006222966127097607,
+        "count": 180
+      }
+    },
+    "five_clamp_left_terminal": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.44721904397010803,
+        "max": 0.46355873346328735,
+        "median": 0.454826682806015,
+        "mean": 0.45276498794555664,
+        "std": 0.032479796558618546,
+        "count": 180
+      }
+    },
+    "five_clamp_right_terminal": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.4522547125816345,
+        "max": 0.4655373990535736,
+        "median": 0.4577099084854126,
+        "mean": 0.4605908989906311,
+        "std": 0.03125336021184921,
+        "count": 180
+      }
+    },
+    "five_clamp_wire": {
+      "required": false,
+      "relative_area_to_reference_range": {
+        "min": 0.07336530834436417,
+        "max": 0.09694472700357437,
+        "median": 0.08814898878335953,
+        "mean": 0.08664412796497345,
+        "std": 0.007056140340864658,
+        "count": 180
+      }
+    }
+  },
+  "layout_rules": {},
+  "relation_rules": {
+    "two_wire_gap_range": {
+      "min": -0.7839323878288269,
+      "max": 0.005028959829360247,
+      "median": 0.0,
+      "mean": -0.02074863202869892,
+      "std": 0.12482450902462006,
+      "count": 358
+    },
+    "two_wire_span_x_range": {
+      "min": 0.3452734351158142,
+      "max": 0.5801953673362732,
+      "median": 0.4765625,
+      "mean": 0.47408562898635864,
+      "std": 0.04827200248837471,
+      "count": 179
+    },
+    "two_wire_span_y_range": {
+      "min": 0.021484375,
+      "max": 0.06921875476837158,
+      "median": 0.037109375,
+      "mean": 0.03809139132499695,
+      "std": 0.011091616936028004,
+      "count": 179
+    },
+    "two_wire_component_count_range": {
+      "min": 1.0,
+      "max": 1.0,
+      "median": 1.0,
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 179
+    },
+    "two_wire_left_contact_ratio_range": {
+      "min": 0.18575705587863922,
+      "max": 0.8305084705352783,
+      "median": 0.5625,
+      "mean": 0.5309613347053528,
+      "std": 0.19863833487033844,
+      "count": 179
+    },
+    "two_wire_right_contact_ratio_range": {
+      "min": 0.14509697258472443,
+      "max": 0.7568634152412415,
+      "median": 0.5151515007019043,
+      "mean": 0.44957235455513,
+      "std": 0.19814085960388184,
+      "count": 179
+    },
+    "two_wire_contact_ratio_diff_range": {
+      "min": 0.0006842105067335069,
+      "max": 0.2884342074394226,
+      "median": 0.07779938727617264,
+      "mean": 0.10042906552553177,
+      "std": 0.07214277982711792,
+      "count": 179
+    },
+    "three_wire_gap_range": {
+      "min": -0.013637138530611992,
+      "max": 0.01318835187703371,
+      "median": 0.004629629664123058,
+      "mean": -0.0009531925315968692,
+      "std": 0.058402758091688156,
+      "count": 360
+    },
+    "three_wire_span_x_range": {
+      "min": 0.37068358063697815,
+      "max": 0.53125,
+      "median": 0.4609375,
+      "mean": 0.4588758647441864,
+      "std": 0.037598274648189545,
+      "count": 180
+    },
+    "three_wire_span_y_range": {
+      "min": 0.021484375,
+      "max": 0.0652734637260437,
+      "median": 0.0361328125,
+      "mean": 0.03791232779622078,
+      "std": 0.010649634525179863,
+      "count": 180
+    },
+    "three_wire_component_count_range": {
+      "min": 1.0,
+      "max": 1.0,
+      "median": 1.0,
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 180
+    },
+    "three_wire_left_contact_ratio_range": {
+      "min": 0.1594861000776291,
+      "max": 0.892102062702179,
+      "median": 0.5332891941070557,
+      "mean": 0.5437278151512146,
+      "std": 0.23583684861660004,
+      "count": 180
+    },
+    "three_wire_right_contact_ratio_range": {
+      "min": 0.11357568204402924,
+      "max": 0.8470064401626587,
+      "median": 0.488095223903656,
+      "mean": 0.48965945839881897,
+      "std": 0.23445166647434235,
+      "count": 180
+    },
+    "three_wire_contact_ratio_diff_range": {
+      "min": 0.0002214746200479567,
+      "max": 0.20410273969173431,
+      "median": 0.06182464212179184,
+      "mean": 0.0699070617556572,
+      "std": 0.04693562537431717,
+      "count": 180
+    },
+    "five_wire_gap_range": {
+      "min": -0.7869375348091125,
+      "max": 0.002485396107658744,
+      "median": -0.002583979396149516,
+      "mean": -0.015742000192403793,
+      "std": 0.0928342416882515,
+      "count": 360
+    },
+    "five_wire_span_x_range": {
+      "min": 0.34724608063697815,
+      "max": 0.5758594274520874,
+      "median": 0.47265625,
+      "mean": 0.46171873807907104,
+      "std": 0.055277079343795776,
+      "count": 180
+    },
+    "five_wire_span_y_range": {
+      "min": 0.021484375,
+      "max": 0.0703125,
+      "median": 0.0390625,
+      "mean": 0.03942057117819786,
+      "std": 0.010652990080416203,
+      "count": 180
+    },
+    "five_wire_component_count_range": {
+      "min": 1.0,
+      "max": 1.0,
+      "median": 1.0,
+      "mean": 1.005555510520935,
+      "std": 0.07432827353477478,
+      "count": 180
+    },
+    "five_wire_left_contact_ratio_range": {
+      "min": 0.09890834242105484,
+      "max": 0.895768940448761,
+      "median": 0.5263158082962036,
+      "mean": 0.5369791984558105,
+      "std": 0.24773092567920685,
+      "count": 179
+    },
+    "five_wire_right_contact_ratio_range": {
+      "min": 0.06784848868846893,
+      "max": 0.8597933053970337,
+      "median": 0.4779411852359772,
+      "mean": 0.48994413018226624,
+      "std": 0.25632235407829285,
+      "count": 179
+    },
+    "five_wire_contact_ratio_diff_range": {
+      "min": 0.0,
+      "max": 0.14273662865161896,
+      "median": 0.04898989945650101,
+      "mean": 0.04998421296477318,
+      "std": 0.03222595155239105,
+      "count": 179
+    }
+  },
+  "appearance_rules": {
+    "two_wire_center_rgb": {
+      "mean_rgb": [
+        217.90672302246094,
+        184.4862518310547,
+        72.15880584716797
+      ],
+      "distance_range": {
+        "min": 1.9566324949264526,
+        "max": 25.428606033325195,
+        "median": 7.5443549156188965,
+        "mean": 9.817642211914062,
+        "std": 7.355983257293701,
+        "count": 179
+      }
+    },
+    "three_wire_center_rgb": {
+      "mean_rgb": [
+        92.68240356445312,
+        106.00529479980469,
+        166.57473754882812
+      ],
+      "distance_range": {
+        "min": 0.9248043298721313,
+        "max": 11.938990592956543,
+        "median": 4.624166011810303,
+        "mean": 5.372538089752197,
+        "std": 3.7820842266082764,
+        "count": 180
+      }
+    },
+    "five_wire_center_rgb": {
+      "mean_rgb": [
+        197.0693359375,
+        63.66481018066406,
+        38.550785064697266
+      ],
+      "distance_range": {
+        "min": 1.3349518775939941,
+        "max": 14.425437927246094,
+        "median": 5.365859508514404,
+        "mean": 6.25126838684082,
+        "std": 4.156240463256836,
+        "count": 180
+      }
+    }
+  },
+  "meta_rules": {
+    "connector_groups": {
+      "two": [
+        "two_clamp_left_terminal",
+        "two_clamp_right_terminal",
+        "two_clamp_wire"
+      ],
+      "three": [
+        "three_clamp_left_terminal",
+        "three_clamp_right_terminal",
+        "three_clamp_wire"
+      ],
+      "five": [
+        "five_clamp_left_terminal",
+        "five_clamp_right_terminal",
+        "five_clamp_wire"
+      ]
+    },
+    "exactly_one_group_active": true,
+    "wire_effective_component_min_area": 128,
+    "wire_effective_component_min_area_ratio": 0.00048828125,
+    "component_area_base_image_area": 262144
+  },
+  "scoring": {
+    "weights": {
+      "presence": 3.0,
+      "count": 2.5,
+      "area": 1.5,
+      "layout": 2.0,
+      "relation": 2.0,
+      "appearance": 2.0,
+      "meta": 3.0
+    },
+    "hard_failure_prefixes": [
+      "presence::",
+      "meta::"
+    ],
+    "score_threshold": 0.2
+  },
+  "sample_count": 539
+}

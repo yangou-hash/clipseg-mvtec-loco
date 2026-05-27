@@ -1,0 +1,53 @@
+dataset_name: mvtec_loco_splicing_connectors
+image_root: MVTec_LOCO_AD_512size/orig_512/splicing_connectors
+mask_root: MVTec_LOCO_AD_seg_all/splicing_connectors
+split_file: configs/mvtec_loco_splicing_connectors/split_seed3407_val20.json
+background:
+  name: background
+  color: [0, 0, 0]
+classes:
+  - class_id: 1
+    name: two_clamp_left_terminal
+    role: two_clamp_left_terminal
+    prompt: left terminal of the two-clamp splicing connector
+    color: [204, 241, 227]
+  - class_id: 2
+    name: two_clamp_right_terminal
+    role: two_clamp_right_terminal
+    prompt: right terminal of the two-clamp splicing connector
+    color: [254, 8, 23]
+  - class_id: 3
+    name: two_clamp_wire
+    role: two_clamp_wire
+    prompt: wire connecting the two-clamp splicing connector
+    color: [112, 142, 18]
+  - class_id: 4
+    name: five_clamp_left_terminal
+    role: five_clamp_left_terminal
+    prompt: left terminal of the five-clamp splicing connector
+    color: [207, 149, 84]
+  - class_id: 5
+    name: five_clamp_right_terminal
+    role: five_clamp_right_terminal
+    prompt: right terminal of the five-clamp splicing connector
+    color: [230, 192, 37]
+  - class_id: 6
+    name: five_clamp_wire
+    role: five_clamp_wire
+    prompt: wire connecting the five-clamp splicing connector
+    color: [202, 24, 214]
+  - class_id: 7
+    name: three_clamp_left_terminal
+    role: three_clamp_left_terminal
+    prompt: left terminal of the three-clamp splicing connector
+    color: [241, 80, 68]
+  - class_id: 8
+    name: three_clamp_right_terminal
+    role: three_clamp_right_terminal
+    prompt: right terminal of the three-clamp splicing connector
+    color: [2, 81, 216]
+  - class_id: 9
+    name: three_clamp_wire
+    role: three_clamp_wire
+    prompt: wire connecting the three-clamp splicing connector
+    color: [74, 127, 0]

@@ -1,0 +1,32 @@
+dataset_name: mvtec_loco_screw_bag
+image_root: MVTec_LOCO_AD_512size/orig_512/screw_bag
+mask_root: MVTec_LOCO_AD_seg_all/screw_bag
+split_file: configs/mvtec_loco_screw_bag/split_seed3407_val20.json
+background:
+  name: background
+  color: [0, 0, 0]
+classes:
+  - class_id: 1
+    name: transparent_plastic_bag
+    prompt: transparent plastic bag
+    color: [230, 192, 37]
+  - class_id: 2
+    name: screw_head
+    prompt: metal screw head
+    color: [254, 8, 23]
+  - class_id: 3
+    name: short_screw_shaft
+    prompt: short metal screw shaft
+    color: [207, 149, 84]
+  - class_id: 4
+    name: long_screw_shaft
+    prompt: long metal screw shaft
+    color: [202, 24, 214]
+  - class_id: 5
+    name: round_nut
+    prompt: round metal nut
+    color: [204, 241, 227]
+  - class_id: 6
+    name: hex_nut
+    prompt: hexagonal metal nut
+    color: [112, 142, 18]

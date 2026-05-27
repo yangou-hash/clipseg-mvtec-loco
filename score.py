@@ -14,9 +14,10 @@ from os.path import expanduser, join, isfile, realpath
 
 from torch.utils.data import DataLoader
 
+from clipseg_conditioning import build_eval_conditional
 from metrics import FixedIntervalMetrics
 
-from general_utils import load_model, log, score_config_from_cli_args, AttributeDict, get_attribute, filter_args
+from general_utils import build_model_from_config, load_model, log, score_config_from_cli_args, AttributeDict, get_attribute, filter_args
 
 
 DATASET_CACHE = dict()
@@ -25,17 +26,6 @@ def load_model(checkpoint_id, weights_file=None, strict=True, model_args='from_c
 
     config = json.load(open(join('logs', checkpoint_id, 'config.json')))
 
-    if model_args != 'from_config' and type(model_args) != dict:
-        raise ValueError('model_args must either be "from_config" or a dictionary of values')
-
-    model_cls = get_attribute(config['model'])
-
-    # load model
-    if model_args == 'from_config':
-        _, model_args, _ = filter_args(config, inspect.signature(model_cls).parameters)
-
-    model = model_cls(**model_args)
-
     if weights_file is None:
         weights_file = realpath(join('logs', checkpoint_id, 'weights.pth'))
     else:
@@ -43,75 +33,21 @@ def load_model(checkpoint_id, weights_file=None, strict=True, model_args='from_c
 
     if isfile(weights_file) and not ignore_weights:
         weights = torch.load(weights_file)
-        for _, w in weights.items():
-            assert not torch.any(torch.isnan(w)), 'weights contain NaNs'
-        model.load_state_dict(weights, strict=strict)
+        model = build_model_from_config(
+            config,
+            model_args=model_args,
+            state_dict=weights,
+            strict=strict,
+            checkpoint_label=f'{checkpoint_id}/{weights_file.split("/")[-1]}',
+        )
     else:
         if not ignore_weights:
             raise FileNotFoundError(f'model checkpoint {weights_file} was not found')
+        model = build_model_from_config(config, model_args=model_args, strict=strict)
 
     if with_config:
         return model, config
-    
     return model
-
-
-def compute_shift2(model, datasets, seed=123, repetitions=1):
-    """ computes shift """
-    
-    model.eval()
-    model.cuda()
-
-    import random
-    random.seed(seed)
-
-    preds, gts = [], []
-    for i_dataset, dataset in enumerate(datasets):
-
-        loader = DataLoader(dataset, batch_size=1, num_workers=0, shuffle=False, drop_last=False)
-
-        max_iterations = int(repetitions * len(dataset.dataset.data_list))
-        
-        with torch.no_grad():
-
-            i, losses = 0, []
-            for i_all, (data_x, data_y) in enumerate(loader):
-
-                data_x = [v.cuda(non_blocking=True) if v is not None else v for v in data_x]
-                data_y = [v.cuda(non_blocking=True) if v is not None else v for v in data_y]
-
-                pred, = model(data_x[0], data_x[1], data_x[2])
-                preds += [pred.detach()]
-                gts += [data_y]
-
-                i += 1
-                if max_iterations and i >= max_iterations:
-                    break
-        
-    from metrics import FixedIntervalMetrics
-    n_values = 51
-    thresholds = np.linspace(0, 1, n_values)[1:-1]
-    metric = FixedIntervalMetrics(resize_pred=True, sigmoid=True, n_values=n_values)
-
-    for p, y in zip(preds, gts):
-        metric.add(p.unsqueeze(1), y)     
-            
-    best_idx = np.argmax(metric.value()['fgiou_scores'])
-    best_thresh = thresholds[best_idx]
-
-    return best_thresh
-
-
-def get_cached_pascal_pfe(split, config):
-    from datasets.pfe_dataset import PFEPascalWrapper
-    try:
-        dataset =  DATASET_CACHE[(split, config.image_size, config.label_support, config.mask)]
-    except KeyError:
-        dataset = PFEPascalWrapper(mode='val', split=split, mask=config.mask, image_size=config.image_size, label_support=config.label_support)
-        DATASET_CACHE[(split, config.image_size, config.label_support, config.mask)] = dataset
-    return dataset
-
-
 
 
 def main():
@@ -408,7 +344,8 @@ def score(config, train_checkpoint_id, train_config):
                     pred, = model(data_x[0], data_x[1], data_x[2])
                     visual_q = None
                 else:
-                    pred, visual_q, _, _  = model(data_x[0], data_x[1], return_features=True)
+                    cond = build_eval_conditional(model, data_x, config, prompt_mode="raw")
+                    pred, visual_q, _, _  = model(data_x[0], cond, return_features=True)
 
                 loss = loss_fn(pred, data_y[0])
 
@@ -423,14 +360,19 @@ def score(config, train_checkpoint_id, train_config):
         # scores = {m: s for m, s in zip(metric.names(), metric.value())}
         scores = metric.scores()
 
+        negative_prob = getattr(dataset, 'negative_prob', 0)
         keys = set(scores.keys())
-        if dataset.negative_prob > 0 and 'mIoU' in keys:
+        if negative_prob > 0 and 'mIoU' in keys:
             keys.remove('mIoU')
 
         name_mask = dataset.mask.replace('text_label', 'txt')[:3]
-        name_neg = '' if dataset.negative_prob == 0 else '_' + str(dataset.negative_prob)
-        
-        score_name = config.name if 'name' in config else f'{dataset_name}_{name_mask}{name_neg}'
+        name_neg = '' if negative_prob == 0 else '_' + str(negative_prob)
+        fallback_dataset_name = getattr(
+            dataset,
+            'dataset_name',
+            dataset_cls.__name__.replace('Dataset', '').lower(),
+        )
+        score_name = config.name if 'name' in config else f'{fallback_dataset_name}_{name_mask}{name_neg}'
 
         scores = {score_name: {k: v for k,v in scores.items() if k in keys}}
         scores[score_name].update({'test_loss': np.mean(losses)})

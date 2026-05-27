@@ -198,20 +198,60 @@ def filter_args(input_args, default_args):
     return AttributeDict(updated_args), AttributeDict(used_args), AttributeDict(unused_args)
 
 
-def load_model(checkpoint_id, weights_file=None, strict=True, model_args='from_config', with_config=False):
+def _infer_complex_trans_conv_from_state_dict(state_dict):
+    has_simple_head = "trans_conv.weight" in state_dict or "trans_conv.bias" in state_dict
+    has_complex_head = any(key.startswith("trans_conv.0.") for key in state_dict)
 
-    config = json.load(open(join('logs', checkpoint_id, 'config.json')))
+    if has_simple_head and not has_complex_head:
+        return False
+    if has_complex_head and not has_simple_head:
+        return True
+    return None
 
+
+def build_model_from_config(
+    config,
+    *,
+    model_args='from_config',
+    state_dict=None,
+    strict=True,
+    checkpoint_label=None,
+):
     if model_args != 'from_config' and type(model_args) != dict:
         raise ValueError('model_args must either be "from_config" or a dictionary of values')
 
     model_cls = get_attribute(config['model'])
-
-    # load model
     if model_args == 'from_config':
         _, model_args, _ = filter_args(config, inspect.signature(model_cls).parameters)
 
-    model = model_cls(**model_args)
+    resolved_model_args = dict(model_args)
+    if state_dict is not None:
+        inferred_complex_trans_conv = _infer_complex_trans_conv_from_state_dict(state_dict)
+        if (
+            inferred_complex_trans_conv is not None
+            and 'complex_trans_conv' in inspect.signature(model_cls).parameters
+            and bool(resolved_model_args.get('complex_trans_conv', False)) != inferred_complex_trans_conv
+        ):
+            requested = bool(resolved_model_args.get('complex_trans_conv', False))
+            resolved_model_args['complex_trans_conv'] = inferred_complex_trans_conv
+            location = checkpoint_label or config.get('name') or '<unknown-checkpoint>'
+            log.warning(
+                'Checkpoint compatibility override:',
+                f'{location} saved trans_conv layout implies complex_trans_conv={inferred_complex_trans_conv}, '
+                f'overriding requested value {requested}.'
+            )
+
+    model = model_cls(**resolved_model_args)
+    if state_dict is not None:
+        for _, w in state_dict.items():
+            assert not torch.any(torch.isnan(w)), 'weights contain NaNs'
+        model.load_state_dict(state_dict, strict=strict)
+    return model
+
+
+def load_model(checkpoint_id, weights_file=None, strict=True, model_args='from_config', with_config=False):
+
+    config = json.load(open(join('logs', checkpoint_id, 'config.json')))
 
     if weights_file is None:
         weights_file = realpath(join('logs', checkpoint_id, 'weights.pth'))
@@ -220,15 +260,19 @@ def load_model(checkpoint_id, weights_file=None, strict=True, model_args='from_c
 
     if isfile(weights_file):
         weights = torch.load(weights_file)
-        for _, w in weights.items():
-            assert not torch.any(torch.isnan(w)), 'weights contain NaNs'
-        model.load_state_dict(weights, strict=strict)
+        model = build_model_from_config(
+            config,
+            model_args=model_args,
+            state_dict=weights,
+            strict=strict,
+            checkpoint_label=f'{checkpoint_id}/{basename(weights_file)}',
+        )
     else:
         raise FileNotFoundError(f'model checkpoint {weights_file} was not found')
 
     if with_config:
         return model, config
-    
+
     return model
 
 

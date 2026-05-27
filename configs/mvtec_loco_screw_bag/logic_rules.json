@@ -1,0 +1,285 @@
+{
+  "schema": "screw_bag_logic_rules_v1",
+  "dataset_key": "screw_bag",
+  "dataset_config_path": "configs/mvtec_loco_screw_bag/dataset_config.yaml",
+  "quantiles": {
+    "area_low": 0.05,
+    "area_high": 0.95,
+    "position_low": 0.01,
+    "position_high": 0.99,
+    "component_low": 0.05,
+    "component_high": 0.95
+  },
+  "part_prompts": {
+    "transparent_plastic_bag": "transparent plastic bag",
+    "screw_head": "metal screw head",
+    "short_screw_shaft": "short metal screw shaft",
+    "long_screw_shaft": "long metal screw shaft",
+    "round_nut": "round metal nut",
+    "hex_nut": "hexagonal metal nut"
+  },
+  "part_colors": {
+    "transparent_plastic_bag": [
+      230,
+      192,
+      37
+    ],
+    "screw_head": [
+      254,
+      8,
+      23
+    ],
+    "short_screw_shaft": [
+      207,
+      149,
+      84
+    ],
+    "long_screw_shaft": [
+      202,
+      24,
+      214
+    ],
+    "round_nut": [
+      204,
+      241,
+      227
+    ],
+    "hex_nut": [
+      112,
+      142,
+      18
+    ]
+  },
+  "part_rules": {
+    "transparent_plastic_bag": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 7.0,
+        "median": 3.0,
+        "mean": 3.0977859497070312,
+        "std": 2.0554208755493164,
+        "count": 542
+      },
+      "relative_area_to_reference_range": {
+        "min": 1.0,
+        "max": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "count": 542
+      }
+    },
+    "screw_head": {
+      "required": true,
+      "component_count_range": {
+        "min": 2.0,
+        "max": 2.0,
+        "median": 2.0,
+        "mean": 1.9760147333145142,
+        "std": 0.21342487633228302,
+        "count": 542
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.015111321583390236,
+        "max": 0.01708959974348545,
+        "median": 0.016146153211593628,
+        "mean": 0.016128694638609886,
+        "std": 0.0006162359495647252,
+        "count": 542
+      }
+    },
+    "short_screw_shaft": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 6.0,
+        "median": 1.0,
+        "mean": 2.180811882019043,
+        "std": 1.6747971773147583,
+        "count": 542
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.01370290294289589,
+        "max": 0.025561418384313583,
+        "median": 0.014919226057827473,
+        "mean": 0.016661057248711586,
+        "std": 0.003758962033316493,
+        "count": 542
+      }
+    },
+    "long_screw_shaft": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 3.0,
+        "median": 1.0,
+        "mean": 1.2656826972961426,
+        "std": 0.6309099793434143,
+        "count": 542
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.011643046513199806,
+        "max": 0.02364240027964115,
+        "median": 0.02231171354651451,
+        "mean": 0.020601829513907433,
+        "std": 0.0037260372191667557,
+        "count": 542
+      }
+    },
+    "round_nut": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 2.0,
+        "median": 2.0,
+        "mean": 1.8505535125732422,
+        "std": 0.35652804374694824,
+        "count": 542
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.0227152518928051,
+        "max": 0.024916918948292732,
+        "median": 0.024036379531025887,
+        "mean": 0.023944566026329994,
+        "std": 0.0007019861950539052,
+        "count": 542
+      }
+    },
+    "hex_nut": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 2.0,
+        "median": 2.0,
+        "mean": 1.806273102760315,
+        "std": 0.42229971289634705,
+        "count": 542
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.022446155548095703,
+        "max": 0.024112971499562263,
+        "median": 0.02340160496532917,
+        "mean": 0.023341679945588112,
+        "std": 0.0005226032226346433,
+        "count": 542
+      }
+    }
+  },
+  "layout_rules": {},
+  "relation_rules": {
+    "shaft_area_margin_range": {
+      "min": -0.01448020525276661,
+      "max": 0.009214815683662891,
+      "median": 0.007766049355268478,
+      "mean": 0.003940773196518421,
+      "std": 0.00740786362439394,
+      "count": 542
+    },
+    "head_to_long_area_ratio_range": {
+      "min": 0.6695619225502014,
+      "max": 1.4019765853881836,
+      "median": 0.7270647287368774,
+      "mean": 0.8224796652793884,
+      "std": 0.22956812381744385,
+      "count": 542
+    },
+    "long_maxdiag_range": {
+      "min": 0.1538512110710144,
+      "max": 0.2919555902481079,
+      "median": 0.27391839027404785,
+      "mean": 0.25676217675209045,
+      "std": 0.04182926192879677,
+      "count": 542
+    },
+    "short_maxdiag_range": {
+      "min": 0.1723293960094452,
+      "max": 0.19749030470848083,
+      "median": 0.18657200038433075,
+      "mean": 0.18530090153217316,
+      "std": 0.009941142983734608,
+      "count": 542
+    }
+  },
+  "appearance_rules": {},
+  "meta_rules": {
+    "required_always": [
+      "transparent_plastic_bag",
+      "screw_head",
+      "short_screw_shaft",
+      "long_screw_shaft",
+      "round_nut",
+      "hex_nut"
+    ],
+    "hard_area_bounds": {
+      "short_screw_shaft": {
+        "min": 0.004796016030013561,
+        "max": 0.04089826941490174
+      },
+      "long_screw_shaft": {
+        "min": 0.006403675582259894,
+        "max": 0.03782784044742585
+      },
+      "round_nut": {
+        "min": 0.012493388541042805,
+        "max": 0.039867070317268376
+      },
+      "hex_nut": {
+        "min": 0.012345385551452637,
+        "max": 0.03858075439929962
+      }
+    },
+    "effective_component_min_area": {
+      "screw_head": 100,
+      "short_screw_shaft": 150,
+      "long_screw_shaft": 150,
+      "round_nut": 150,
+      "hex_nut": 150
+    },
+    "effective_component_min_area_ratio": {
+      "screw_head": 0.0003814697265625,
+      "short_screw_shaft": 0.00057220458984375,
+      "long_screw_shaft": 0.00057220458984375,
+      "round_nut": 0.00057220458984375,
+      "hex_nut": 0.00057220458984375
+    },
+    "component_area_base_image_area": 262144,
+    "effective_component_count_bounds": {
+      "screw_head": {
+        "min": 2,
+        "max": 2
+      },
+      "round_nut": {
+        "min": 1,
+        "max": 2
+      },
+      "hex_nut": {
+        "min": 1,
+        "max": 2
+      }
+    }
+  },
+  "scoring": {
+    "weights": {
+      "presence": 3.0,
+      "count": 2.5,
+      "area": 1.5,
+      "layout": 2.0,
+      "relation": 2.0,
+      "appearance": 2.0,
+      "meta": 3.0
+    },
+    "hard_failure_prefixes": [
+      "presence::",
+      "meta::",
+      "presence::short_screw_shaft",
+      "presence::long_screw_shaft",
+      "presence::round_nut",
+      "presence::hex_nut",
+      "meta::hard_area_bound",
+      "meta::effective_component_count"
+    ],
+    "score_threshold": 0.28
+  },
+  "sample_count": 542
+}

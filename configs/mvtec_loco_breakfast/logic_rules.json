@@ -1,0 +1,639 @@
+{
+  "schema": "breakfast_box_logic_rules_v1",
+  "dataset_key": "breakfast_box",
+  "dataset_config_path": "configs/mvtec_loco_breakfast/dataset_config.yaml",
+  "quantiles": {
+    "area_low": 0.05,
+    "area_high": 0.95,
+    "position_low": 0.01,
+    "position_high": 0.99,
+    "component_low": 0.05,
+    "component_high": 0.95
+  },
+  "part_prompts": {
+    "nectarine": "nectarine",
+    "tangerine": "tangerine",
+    "cereals": "portion of cereals",
+    "banana_chips": "banana chips",
+    "almonds": "almonds",
+    "white_plastic_breakfast_box": "white plastic breakfast box"
+  },
+  "part_colors": {
+    "nectarine": [
+      112,
+      142,
+      18
+    ],
+    "tangerine": [
+      204,
+      241,
+      227
+    ],
+    "cereals": [
+      254,
+      8,
+      23
+    ],
+    "banana_chips": [
+      207,
+      149,
+      84
+    ],
+    "almonds": [
+      202,
+      24,
+      214
+    ],
+    "white_plastic_breakfast_box": [
+      230,
+      192,
+      37
+    ]
+  },
+  "part_rules": {
+    "nectarine": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 3.0,
+        "median": 1.0,
+        "mean": 1.6427184343338013,
+        "std": 0.9412449598312378,
+        "count": 515
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.15073727071285248,
+        "max": 0.20629116892814636,
+        "median": 0.17658694088459015,
+        "mean": 0.17755624651908875,
+        "std": 0.01663181371986866,
+        "count": 515
+      },
+      "centroid_relative_x_range": {
+        "min": 0.16596676409244537,
+        "max": 0.32729488611221313,
+        "median": 0.19470053911209106,
+        "mean": 0.22708871960639954,
+        "std": 0.054482195526361465,
+        "count": 515
+      },
+      "centroid_relative_y_range": {
+        "min": 0.21343734860420227,
+        "max": 0.7883641123771667,
+        "median": 0.4994005858898163,
+        "mean": 0.49362972378730774,
+        "std": 0.21945853531360626,
+        "count": 515
+      },
+      "bbox_relative_left_range": {
+        "min": 0.03999999910593033,
+        "max": 0.20253165066242218,
+        "median": 0.05485232174396515,
+        "mean": 0.09035315364599228,
+        "std": 0.05536232143640518,
+        "count": 515
+      },
+      "bbox_relative_top_range": {
+        "min": 0.06783919781446457,
+        "max": 0.631313145160675,
+        "median": 0.08312342315912247,
+        "mean": 0.2026454657316208,
+        "std": 0.19077804684638977,
+        "count": 515
+      },
+      "bbox_relative_right_range": {
+        "min": 0.2930133640766144,
+        "max": 0.462184876203537,
+        "median": 0.3375527560710907,
+        "mean": 0.3648574650287628,
+        "std": 0.05490993708372116,
+        "count": 515
+      },
+      "bbox_relative_bottom_range": {
+        "min": 0.36193662881851196,
+        "max": 0.9348371028900146,
+        "median": 0.6742424368858337,
+        "mean": 0.6866410970687866,
+        "std": 0.21750734746456146,
+        "count": 515
+      }
+    },
+    "tangerine": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 2.0,
+        "median": 1.0,
+        "mean": 1.32427179813385,
+        "std": 0.4681021273136139,
+        "count": 515
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.26422929763793945,
+        "max": 0.3245494067668915,
+        "median": 0.28971701860427856,
+        "mean": 0.2917328476905823,
+        "std": 0.019030500203371048,
+        "count": 515
+      },
+      "centroid_relative_x_range": {
+        "min": 0.1874249130487442,
+        "max": 0.26503509283065796,
+        "median": 0.237040713429451,
+        "mean": 0.22894349694252014,
+        "std": 0.02541947178542614,
+        "count": 515
+      },
+      "centroid_relative_y_range": {
+        "min": 0.34533241391181946,
+        "max": 0.6464118361473083,
+        "median": 0.4919113218784332,
+        "mean": 0.49627774953842163,
+        "std": 0.11018267273902893,
+        "count": 515
+      },
+      "bbox_relative_left_range": {
+        "min": 0.050526317209005356,
+        "max": 0.0897429883480072,
+        "median": 0.0736842080950737,
+        "mean": 0.0730467438697815,
+        "std": 0.009690990671515465,
+        "count": 515
+      },
+      "bbox_relative_top_range": {
+        "min": 0.08022870868444443,
+        "max": 0.3914714455604553,
+        "median": 0.09273182600736618,
+        "mean": 0.18276657164096832,
+        "std": 0.12892690300941467,
+        "count": 515
+      },
+      "bbox_relative_right_range": {
+        "min": 0.31368422508239746,
+        "max": 0.43578946590423584,
+        "median": 0.40084388852119446,
+        "mean": 0.38603946566581726,
+        "std": 0.04236491024494171,
+        "count": 515
+      },
+      "bbox_relative_bottom_range": {
+        "min": 0.6157127618789673,
+        "max": 0.9210101962089539,
+        "median": 0.8919597864151001,
+        "mean": 0.8123447895050049,
+        "std": 0.1182534247636795,
+        "count": 515
+      }
+    },
+    "cereals": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 2.0,
+        "median": 1.0,
+        "mean": 1.0990291833877563,
+        "std": 0.3296055495738983,
+        "count": 515
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.5635300874710083,
+        "max": 0.6543763279914856,
+        "median": 0.6092085838317871,
+        "mean": 0.6082239747047424,
+        "std": 0.028033850714564323,
+        "count": 515
+      },
+      "centroid_relative_x_range": {
+        "min": 0.6687256097793579,
+        "max": 0.687009334564209,
+        "median": 0.6768856644630432,
+        "mean": 0.6769030094146729,
+        "std": 0.003739048959687352,
+        "count": 515
+      },
+      "centroid_relative_y_range": {
+        "min": 0.26913687586784363,
+        "max": 0.335629403591156,
+        "median": 0.31209006905555725,
+        "mean": 0.30974629521369934,
+        "std": 0.014480954967439175,
+        "count": 515
+      },
+      "bbox_relative_left_range": {
+        "min": 0.37195834517478943,
+        "max": 0.410526305437088,
+        "median": 0.38947367668151855,
+        "mean": 0.3896423280239105,
+        "std": 0.008197706192731857,
+        "count": 515
+      },
+      "bbox_relative_top_range": {
+        "min": 0.05012531206011772,
+        "max": 0.08244097977876663,
+        "median": 0.07035175710916519,
+        "mean": 0.06765268743038177,
+        "std": 0.009606990031898022,
+        "count": 515
+      },
+      "bbox_relative_right_range": {
+        "min": 0.9261603355407715,
+        "max": 0.9469782114028931,
+        "median": 0.9348739385604858,
+        "mean": 0.9357385039329529,
+        "std": 0.004724573809653521,
+        "count": 515
+      },
+      "bbox_relative_bottom_range": {
+        "min": 0.516472339630127,
+        "max": 0.6622354984283447,
+        "median": 0.5979899764060974,
+        "mean": 0.5966166853904724,
+        "std": 0.03381503373384476,
+        "count": 515
+      }
+    },
+    "banana_chips": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 5.0,
+        "median": 2.0,
+        "mean": 2.023300886154175,
+        "std": 1.2539029121398926,
+        "count": 515
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.2477627843618393,
+        "max": 0.386780321598053,
+        "median": 0.3196689784526825,
+        "mean": 0.3196975886821747,
+        "std": 0.042598191648721695,
+        "count": 515
+      },
+      "centroid_relative_x_range": {
+        "min": 0.6904643774032593,
+        "max": 0.7452700138092041,
+        "median": 0.7165130376815796,
+        "mean": 0.7167860865592957,
+        "std": 0.01152146328240633,
+        "count": 515
+      },
+      "centroid_relative_y_range": {
+        "min": 0.6768831014633179,
+        "max": 0.7569693326950073,
+        "median": 0.726676881313324,
+        "mean": 0.72450852394104,
+        "std": 0.017946433275938034,
+        "count": 515
+      },
+      "bbox_relative_left_range": {
+        "min": 0.23071728646755219,
+        "max": 0.5050981044769287,
+        "median": 0.48945146799087524,
+        "mean": 0.48144567012786865,
+        "std": 0.0451887883245945,
+        "count": 515
+      },
+      "bbox_relative_top_range": {
+        "min": 0.10010049492120743,
+        "max": 0.572864294052124,
+        "median": 0.5176767706871033,
+        "mean": 0.5075758695602417,
+        "std": 0.0650746151804924,
+        "count": 515
+      },
+      "bbox_relative_right_range": {
+        "min": 0.923912525177002,
+        "max": 0.9641350507736206,
+        "median": 0.9409282803535461,
+        "mean": 0.9413836002349854,
+        "std": 0.008125663734972477,
+        "count": 515
+      },
+      "bbox_relative_bottom_range": {
+        "min": 0.8919976949691772,
+        "max": 0.9497310519218445,
+        "median": 0.9193954467773438,
+        "mean": 0.9190845489501953,
+        "std": 0.012132523581385612,
+        "count": 515
+      }
+    },
+    "almonds": {
+      "required": true,
+      "component_count_range": {
+        "min": 2.0,
+        "max": 7.0,
+        "median": 5.0,
+        "mean": 4.714562892913818,
+        "std": 1.4299437999725342,
+        "count": 515
+      },
+      "relative_area_to_reference_range": {
+        "min": 0.02874019742012024,
+        "max": 0.12098560482263565,
+        "median": 0.06655959039926529,
+        "mean": 0.06997867673635483,
+        "std": 0.028114277869462967,
+        "count": 515
+      },
+      "centroid_relative_x_range": {
+        "min": 0.6200065016746521,
+        "max": 0.8333364129066467,
+        "median": 0.7094458341598511,
+        "mean": 0.711767852306366,
+        "std": 0.045177802443504333,
+        "count": 515
+      },
+      "centroid_relative_y_range": {
+        "min": 0.5975146293640137,
+        "max": 0.8155897855758667,
+        "median": 0.7107144594192505,
+        "mean": 0.7096115350723267,
+        "std": 0.04332217946648598,
+        "count": 515
+      },
+      "bbox_relative_left_range": {
+        "min": 0.47905653715133667,
+        "max": 0.6781335473060608,
+        "median": 0.502109706401825,
+        "mean": 0.519253671169281,
+        "std": 0.046933889389038086,
+        "count": 515
+      },
+      "bbox_relative_top_range": {
+        "min": 0.459988534450531,
+        "max": 0.6952140927314758,
+        "median": 0.548872172832489,
+        "mean": 0.5512270927429199,
+        "std": 0.04997481778264046,
+        "count": 515
+      },
+      "bbox_relative_right_range": {
+        "min": 0.7711685299873352,
+        "max": 0.947257399559021,
+        "median": 0.9221052527427673,
+        "mean": 0.9062851071357727,
+        "std": 0.04020417109131813,
+        "count": 515
+      },
+      "bbox_relative_bottom_range": {
+        "min": 0.7363479137420654,
+        "max": 0.9245965480804443,
+        "median": 0.8942065238952637,
+        "mean": 0.8775256872177124,
+        "std": 0.04520052671432495,
+        "count": 515
+      }
+    },
+    "white_plastic_breakfast_box": {
+      "required": true,
+      "component_count_range": {
+        "min": 1.0,
+        "max": 1.0,
+        "median": 1.0,
+        "mean": 1.0038834810256958,
+        "std": 0.06219657137989998,
+        "count": 515
+      },
+      "relative_area_to_reference_range": {
+        "min": 1.0,
+        "max": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "count": 515
+      },
+      "centroid_relative_x_range": {
+        "min": 0.4167000353336334,
+        "max": 0.4567556381225586,
+        "median": 0.4389268457889557,
+        "mean": 0.4385082423686981,
+        "std": 0.007890495471656322,
+        "count": 515
+      },
+      "centroid_relative_y_range": {
+        "min": 0.47950541973114014,
+        "max": 0.521152675151825,
+        "median": 0.4962831139564514,
+        "mean": 0.4974009692668915,
+        "std": 0.009175105951726437,
+        "count": 515
+      },
+      "bbox_relative_left_range": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "count": 515
+      },
+      "bbox_relative_top_range": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "count": 515
+      },
+      "bbox_relative_right_range": {
+        "min": 0.9978858232498169,
+        "max": 0.9979079365730286,
+        "median": 0.997890293598175,
+        "mean": 0.9978926777839661,
+        "std": 4.353241820354015e-06,
+        "count": 515
+      },
+      "bbox_relative_bottom_range": {
+        "min": 0.997474730014801,
+        "max": 0.9974937438964844,
+        "median": 0.9974874258041382,
+        "mean": 0.997487485408783,
+        "std": 5.731904366257368e-06,
+        "count": 515
+      }
+    }
+  },
+  "layout_rules": {
+    "fruit_in_left_zone": {
+      "description": "The left-side fruits may shuffle vertically, but all fruit masks must stay in the left zone.",
+      "max_right_relative_to_box": {
+        "min": 0.3945147693157196,
+        "max": 0.462184876203537,
+        "median": 0.41983121633529663,
+        "mean": 0.4205256402492523,
+        "std": 0.0216877069324255,
+        "count": 515
+      },
+      "max_centroid_x_relative_to_box": {
+        "min": 0.23021399974822998,
+        "max": 0.32729488611221313,
+        "median": 0.25516605377197266,
+        "mean": 0.2639433443546295,
+        "std": 0.028372034430503845,
+        "count": 515
+      }
+    },
+    "cereals_in_upper_right_zone": {
+      "centroid_x_relative_to_box_range": {
+        "min": 0.6687256097793579,
+        "max": 0.687009334564209,
+        "median": 0.6768856644630432,
+        "mean": 0.6769030094146729,
+        "std": 0.003739048959687352,
+        "count": 515
+      },
+      "centroid_y_relative_to_box_range": {
+        "min": 0.26913687586784363,
+        "max": 0.335629403591156,
+        "median": 0.31209006905555725,
+        "mean": 0.30974629521369934,
+        "std": 0.014480954967439175,
+        "count": 515
+      }
+    },
+    "banana_in_lower_right_zone": {
+      "centroid_x_relative_to_box_range": {
+        "min": 0.6904643774032593,
+        "max": 0.7452700138092041,
+        "median": 0.7165130376815796,
+        "mean": 0.7167860865592957,
+        "std": 0.01152146328240633,
+        "count": 515
+      },
+      "centroid_y_relative_to_box_range": {
+        "min": 0.6768831014633179,
+        "max": 0.7569693326950073,
+        "median": 0.726676881313324,
+        "mean": 0.72450852394104,
+        "std": 0.017946433275938034,
+        "count": 515
+      }
+    },
+    "almonds_inside_banana": {
+      "description": "Almond blobs should remain within the banana-chip region."
+    },
+    "foods_inside_box": {
+      "foods": [
+        "nectarine",
+        "tangerine",
+        "cereals",
+        "banana_chips",
+        "almonds"
+      ]
+    }
+  },
+  "relation_rules": {
+    "left_fruits_total_relative_area_to_box_range": {
+      "min": 0.43138206005096436,
+      "max": 0.5127533674240112,
+      "median": 0.46740278601646423,
+      "mean": 0.46928906440734863,
+      "std": 0.024553144350647926,
+      "count": 515
+    },
+    "cereals_above_banana_gap_range": {
+      "min": -0.4632575213909149,
+      "max": -0.04020100459456444,
+      "median": -0.07537688314914703,
+      "mean": -0.08904080092906952,
+      "std": 0.06466177105903625,
+      "count": 515
+    },
+    "banana_greater_than_almonds_area_margin_range": {
+      "min": 0.13065774738788605,
+      "max": 0.34530144929885864,
+      "median": 0.25603917241096497,
+      "mean": 0.24971894919872284,
+      "std": 0.06475327908992767,
+      "count": 515
+    },
+    "tangerine_greater_than_nectarine_area_margin_range": {
+      "min": 0.07174854725599289,
+      "max": 0.15964579582214355,
+      "median": 0.1140097975730896,
+      "mean": 0.11417660862207413,
+      "std": 0.02597494050860405,
+      "count": 515
+    }
+  },
+  "appearance_rules": {},
+  "meta_rules": {
+    "effective_count_rules": {
+      "nectarine": {
+        "method": "area_to_nominal_instance_area",
+        "nominal_count": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "tolerance": 0.55,
+        "unit_area_to_reference": 0.17658694088459015,
+        "description": "Estimate semantic object count from total part area divided by the normal single-instance area. This is robust to fragmented or merged CLIPSeg connected components."
+      },
+      "tangerine": {
+        "method": "area_to_nominal_instance_area",
+        "nominal_count": 2.0,
+        "min": 2.0,
+        "max": 2.0,
+        "tolerance": 0.55,
+        "unit_area_to_reference": 0.14485850930213928,
+        "description": "Estimate semantic object count from total part area divided by the normal single-instance area. This is robust to fragmented or merged CLIPSeg connected components."
+      },
+      "cereals": {
+        "method": "area_to_nominal_instance_area",
+        "nominal_count": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "tolerance": 0.55,
+        "unit_area_to_reference": 0.6092085838317871,
+        "description": "Estimate semantic object count from total part area divided by the normal single-instance area. This is robust to fragmented or merged CLIPSeg connected components."
+      },
+      "banana_chips": {
+        "method": "area_to_nominal_instance_area",
+        "nominal_count": 5.0,
+        "min": 3.0,
+        "max": 7.0,
+        "tolerance": 0.55,
+        "unit_area_to_reference": 0.0639337956905365,
+        "description": "Estimate semantic object count from total part area divided by the normal single-instance area. This is robust to fragmented or merged CLIPSeg connected components."
+      },
+      "almonds": {
+        "method": "area_to_nominal_instance_area",
+        "nominal_count": 5.0,
+        "min": 2.0,
+        "max": 9.0,
+        "tolerance": 0.55,
+        "unit_area_to_reference": 0.013311918079853057,
+        "description": "Estimate semantic object count from total part area divided by the normal single-instance area. This is robust to fragmented or merged CLIPSeg connected components."
+      },
+      "white_plastic_breakfast_box": {
+        "method": "area_to_nominal_instance_area",
+        "nominal_count": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "tolerance": 0.55,
+        "unit_area_to_reference": 1.0,
+        "description": "Estimate semantic object count from total part area divided by the normal single-instance area. This is robust to fragmented or merged CLIPSeg connected components."
+      }
+    }
+  },
+  "scoring": {
+    "weights": {
+      "presence": 3.0,
+      "count": 2.0,
+      "layout": 2.0,
+      "area": 1.5,
+      "relation": 2.0
+    },
+    "hard_failure_prefixes": [
+      "presence::",
+      "count::nectarine",
+      "count::tangerine",
+      "count::cereals",
+      "layout::fruit_in_left_zone",
+      "layout::foods_inside_box"
+    ],
+    "score_threshold": 0.08
+  },
+  "reference_part": "white_plastic_breakfast_box",
+  "sample_count": 515
+}

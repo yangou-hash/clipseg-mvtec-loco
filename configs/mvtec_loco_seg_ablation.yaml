@@ -1,0 +1,209 @@
+study:
+  name: mvtec_loco_seg_network_ablation
+  paper_reference: CLIPSeg CVPR 2022, "Image Segmentation Using Text and Image Prompts"
+  scope: network-structure and conditioning ablations only
+  default_classes: [breakfast_box, juice_bottle, pushpins]
+  all_classes: [breakfast_box, juice_bottle, pushpins, screw_bag, splicing_connectors]
+
+classes:
+  breakfast_box:
+    experiment_stem: breakfast
+    dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+    dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+    split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  juice_bottle:
+    experiment_stem: juice
+    dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+    dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+    split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+    extra_config:
+      min_component_area: 64
+  pushpins:
+    experiment_stem: pushpins
+    dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+    dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+    split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  screw_bag:
+    experiment_stem: screw_bag
+    dataset: datasets.mvtec_loco_screw_bag.MVTecLocoScrewBagPromptDataset
+    dataset_config: configs/mvtec_loco_screw_bag/dataset_config.yaml
+    split_file: configs/mvtec_loco_screw_bag/split_seed3407_val20.json
+  splicing_connectors:
+    experiment_stem: splicing_connectors
+    dataset: datasets.mvtec_loco_splicing_connectors.MVTecLocoSplicingConnectorsPromptDataset
+    dataset_config: configs/mvtec_loco_splicing_connectors/dataset_config.yaml
+    split_file: configs/mvtec_loco_splicing_connectors/split_seed3407_val20.json
+
+base_configuration:
+  batch_size: 16
+  optimizer: torch.optim.AdamW
+  lr: 0.0003
+  model: models.clipseg.CLIPDensePredTMasked
+  version: ViT-B/16
+  extract_layers: [3, 7, 9]
+  reduce_dim: 64
+  n_heads: 4
+  cond_layer: 0
+  complex_trans_conv: true
+  extra_blocks: 0
+  lr_scheduler: warmup_cosine
+  warmup: 500
+  max_iterations: 12000
+  val_interval: 400
+  checkpoint_iterations: [3000, 6000, 9000]
+  split: train
+  image_size: 352
+  mask: text_and_separate
+  with_visual: true
+  include_empty: true
+  mix: true
+  mix_text_min: 0.2
+  mix_text_max: 0.8
+  prompt: shuffle+
+  loss: losses.mvtec_breakfast_losses.mvtec_breakfast_hybrid_loss
+  amp: true
+
+test_configuration_common:
+  test_dataset: same_as_training
+  metric: metrics.FixedIntervalMetrics
+  sigmoid: true
+  batch_size: 8
+  split: val
+  max_iterations: null
+  shuffle: false
+  prompt: fixed
+
+test_conditions:
+  - suffix: text
+    mask: text
+  - suffix: visual
+    mask: separate
+  - suffix: mixed
+    mask: text_and_separate
+    eval_conditioning: mixed
+    eval_text_weight: 0.5
+
+ablations:
+  - id: base
+    group: reference
+    title: full CLIPSeg-style masked mixed model
+    hypothesis: Multi-layer CLIP features with FiLM conditioning and refined upsampling should be the strongest default.
+    overrides: {}
+
+  - id: backbone_vit_b32
+    group: backbone_token_resolution
+    title: coarser CLIP ViT-B/32 backbone
+    hypothesis: Lower token resolution should hurt small-part segmentation in MVTec LOCO.
+    overrides:
+      version: ViT-B/32
+      trans_conv: 32
+
+  - id: width_d16
+    group: decoder_capacity
+    title: low-capacity decoder width D=16
+    hypothesis: The original CLIPSeg paper reports a strong capacity effect; small MVTec parts should also suffer.
+    overrides:
+      reduce_dim: 16
+      n_heads: 4
+
+  - id: width_d128
+    group: decoder_capacity
+    title: larger decoder width D=128
+    hypothesis: Increasing decoder width tests whether MVTec LOCO is capacity-limited or overfits at D=64.
+    overrides:
+      reduce_dim: 128
+      n_heads: 4
+
+  - id: layers_l3_l5_l7_l9
+    group: multi_layer_features
+    title: four-layer CLIP feature fusion
+    hypothesis: Denser multi-layer fusion tests whether additional mid-level CLIP features improve industrial part localization.
+    overrides:
+      extract_layers: [3, 5, 7, 9]
+      cond_layer: 0
+
+  - id: layers_l7_l9
+    group: multi_layer_features
+    title: two-layer CLIP feature fusion
+    hypothesis: Mid+late fusion should recover some detail while reducing decoder depth.
+    overrides:
+      extract_layers: [7, 9]
+      cond_layer: 0
+
+  - id: layers_l3_l6_l9
+    group: multi_layer_features
+    title: original CLIPSeg layer schedule
+    hypothesis: Compare the paper's [3,6,9] layer schedule against the current [3,7,9] local default.
+    overrides:
+      extract_layers: [3, 6, 9]
+      cond_layer: 0
+
+  - id: cond_mid
+    group: conditional_injection
+    title: inject condition after one decoder block
+    hypothesis: Delaying FiLM conditioning tests whether early conditioning is necessary for part-level masks.
+    overrides:
+      cond_layer: 1
+
+  - id: cond_late
+    group: conditional_injection
+    title: inject condition late in decoder
+    hypothesis: Late conditioning should weaken prompt-specific localization if early fusion is important.
+    overrides:
+      cond_layer: 2
+
+  - id: heads_1
+    group: decoder_attention
+    title: single-head decoder transformer
+    hypothesis: Fewer attention heads reduce decoder expressiveness and may hurt multi-part categories.
+    overrides:
+      n_heads: 1
+
+  - id: heads_8
+    group: decoder_attention
+    title: eight-head decoder transformer
+    hypothesis: More heads test whether decoder attention diversity improves fine part boundaries.
+    overrides:
+      n_heads: 8
+
+  - id: extra_blocks_1
+    group: decoder_depth
+    title: one extra decoder transformer block
+    hypothesis: Extra refinement capacity may improve small object masks after CLIP feature fusion.
+    overrides:
+      extra_blocks: 1
+
+  - id: simple_uphead
+    group: prediction_head
+    title: simple one-step transposed-conv head
+    hypothesis: The refined upsampling head should improve boundary detail over the original coarse head.
+    overrides:
+      complex_trans_conv: false
+
+  - id: text_only_train
+    group: conditioning
+    title: train with text prompts only
+    hypothesis: Text-only CLIPSeg tests whether support masks are necessary for domain-specific LOCO parts.
+    overrides:
+      mask: text
+      with_visual: false
+      mix: false
+
+  - id: visual_only_train
+    group: conditioning
+    title: train with visual support only
+    hypothesis: Visual prompting should help when class names are fine-grained or visually ambiguous.
+    overrides:
+      mask: separate
+      with_visual: true
+      mix: false
+
+  - id: mixed_fixed_05
+    group: conditioning
+    title: train with fixed 50-50 text/visual mixing
+    hypothesis: Fixed mixed conditioning separates stochastic text-weight regularization from multimodal conditioning itself.
+    overrides:
+      mask: text_and_separate
+      with_visual: true
+      mix: false
+      text_weight: 0.5

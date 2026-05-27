@@ -1,0 +1,706 @@
+configuration:
+  batch_size: 16
+  optimizer: torch.optim.AdamW
+  lr: 0.0003
+  model: models.clipseg.CLIPDensePredTMasked
+  version: ViT-B/16
+  extract_layers:
+  - 3
+  - 7
+  - 9
+  reduce_dim: 64
+  n_heads: 4
+  cond_layer: 0
+  complex_trans_conv: true
+  extra_blocks: 0
+  lr_scheduler: warmup_cosine
+  warmup: 500
+  max_iterations: 12000
+  val_interval: 400
+  checkpoint_iterations:
+  - 3000
+  - 6000
+  - 9000
+  split: train
+  image_size: 352
+  mask: text_and_separate
+  with_visual: true
+  include_empty: true
+  mix: true
+  mix_text_min: 0.2
+  mix_text_max: 0.8
+  prompt: shuffle+
+  loss: losses.mvtec_breakfast_losses.mvtec_breakfast_hybrid_loss
+  amp: true
+test_configuration_common:
+  test_dataset: same_as_training
+  metric: metrics.FixedIntervalMetrics
+  sigmoid: true
+  batch_size: 8
+  split: val
+  max_iterations: null
+  shuffle: false
+  prompt: fixed
+test_configuration:
+- mask: text
+  name: val_text
+- mask: separate
+  name: val_visual
+- mask: text_and_separate
+  eval_conditioning: mixed
+  eval_text_weight: 0.5
+  name: val_mixed
+columns:
+- name
+- class_key
+- ablation_id
+- ablation_group
+- val_text_fgiou_best
+- val_text_miou_best
+- val_text_fgiou_0.5
+- val_visual_fgiou_best
+- val_visual_miou_best
+- val_visual_fgiou_0.5
+- val_mixed_fgiou_best
+- val_mixed_miou_best
+- val_mixed_fgiou_0.5
+- duration
+- date
+individual_configurations:
+- name: ablate-breakfast-base
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: base
+  ablation_group: reference
+  ablation_title: full CLIPSeg-style masked mixed model
+  ablation_hypothesis: Multi-layer CLIP features with FiLM conditioning and refined
+    upsampling should be the strongest default.
+- name: ablate-breakfast-backbone_vit_b32
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: backbone_vit_b32
+  ablation_group: backbone_token_resolution
+  ablation_title: coarser CLIP ViT-B/32 backbone
+  ablation_hypothesis: Lower token resolution should hurt small-part segmentation
+    in MVTec LOCO.
+  version: ViT-B/32
+  trans_conv: 32
+- name: ablate-breakfast-width_d16
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: width_d16
+  ablation_group: decoder_capacity
+  ablation_title: low-capacity decoder width D=16
+  ablation_hypothesis: The original CLIPSeg paper reports a strong capacity effect;
+    small MVTec parts should also suffer.
+  reduce_dim: 16
+  n_heads: 4
+- name: ablate-breakfast-width_d128
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: width_d128
+  ablation_group: decoder_capacity
+  ablation_title: larger decoder width D=128
+  ablation_hypothesis: Increasing decoder width tests whether MVTec LOCO is capacity-limited
+    or overfits at D=64.
+  reduce_dim: 128
+  n_heads: 4
+- name: ablate-breakfast-layers_l3_l5_l7_l9
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: layers_l3_l5_l7_l9
+  ablation_group: multi_layer_features
+  ablation_title: four-layer CLIP feature fusion
+  ablation_hypothesis: Denser multi-layer fusion tests whether additional mid-level
+    CLIP features improve industrial part localization.
+  extract_layers: &id001
+  - 3
+  - 5
+  - 7
+  - 9
+  cond_layer: 0
+- name: ablate-breakfast-layers_l7_l9
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: layers_l7_l9
+  ablation_group: multi_layer_features
+  ablation_title: two-layer CLIP feature fusion
+  ablation_hypothesis: Mid+late fusion should recover some detail while reducing decoder
+    depth.
+  extract_layers: &id002
+  - 7
+  - 9
+  cond_layer: 0
+- name: ablate-breakfast-layers_l3_l6_l9
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: layers_l3_l6_l9
+  ablation_group: multi_layer_features
+  ablation_title: original CLIPSeg layer schedule
+  ablation_hypothesis: Compare the paper's [3,6,9] layer schedule against the current
+    [3,7,9] local default.
+  extract_layers: &id003
+  - 3
+  - 6
+  - 9
+  cond_layer: 0
+- name: ablate-breakfast-cond_mid
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: cond_mid
+  ablation_group: conditional_injection
+  ablation_title: inject condition after one decoder block
+  ablation_hypothesis: Delaying FiLM conditioning tests whether early conditioning
+    is necessary for part-level masks.
+  cond_layer: 1
+- name: ablate-breakfast-cond_late
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: cond_late
+  ablation_group: conditional_injection
+  ablation_title: inject condition late in decoder
+  ablation_hypothesis: Late conditioning should weaken prompt-specific localization
+    if early fusion is important.
+  cond_layer: 2
+- name: ablate-breakfast-heads_1
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: heads_1
+  ablation_group: decoder_attention
+  ablation_title: single-head decoder transformer
+  ablation_hypothesis: Fewer attention heads reduce decoder expressiveness and may
+    hurt multi-part categories.
+  n_heads: 1
+- name: ablate-breakfast-heads_8
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: heads_8
+  ablation_group: decoder_attention
+  ablation_title: eight-head decoder transformer
+  ablation_hypothesis: More heads test whether decoder attention diversity improves
+    fine part boundaries.
+  n_heads: 8
+- name: ablate-breakfast-extra_blocks_1
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: extra_blocks_1
+  ablation_group: decoder_depth
+  ablation_title: one extra decoder transformer block
+  ablation_hypothesis: Extra refinement capacity may improve small object masks after
+    CLIP feature fusion.
+  extra_blocks: 1
+- name: ablate-breakfast-simple_uphead
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: simple_uphead
+  ablation_group: prediction_head
+  ablation_title: simple one-step transposed-conv head
+  ablation_hypothesis: The refined upsampling head should improve boundary detail
+    over the original coarse head.
+  complex_trans_conv: false
+- name: ablate-breakfast-text_only_train
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: text_only_train
+  ablation_group: conditioning
+  ablation_title: train with text prompts only
+  ablation_hypothesis: Text-only CLIPSeg tests whether support masks are necessary
+    for domain-specific LOCO parts.
+  mask: text
+  with_visual: false
+  mix: false
+- name: ablate-breakfast-visual_only_train
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: visual_only_train
+  ablation_group: conditioning
+  ablation_title: train with visual support only
+  ablation_hypothesis: Visual prompting should help when class names are fine-grained
+    or visually ambiguous.
+  mask: separate
+  with_visual: true
+  mix: false
+- name: ablate-breakfast-mixed_fixed_05
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: mixed_fixed_05
+  ablation_group: conditioning
+  ablation_title: train with fixed 50-50 text/visual mixing
+  ablation_hypothesis: Fixed mixed conditioning separates stochastic text-weight regularization
+    from multimodal conditioning itself.
+  mask: text_and_separate
+  with_visual: true
+  mix: false
+  text_weight: 0.5
+- name: ablate-juice-base
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: base
+  ablation_group: reference
+  ablation_title: full CLIPSeg-style masked mixed model
+  ablation_hypothesis: Multi-layer CLIP features with FiLM conditioning and refined
+    upsampling should be the strongest default.
+  min_component_area: 64
+- name: ablate-juice-backbone_vit_b32
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: backbone_vit_b32
+  ablation_group: backbone_token_resolution
+  ablation_title: coarser CLIP ViT-B/32 backbone
+  ablation_hypothesis: Lower token resolution should hurt small-part segmentation
+    in MVTec LOCO.
+  min_component_area: 64
+  version: ViT-B/32
+  trans_conv: 32
+- name: ablate-juice-width_d16
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: width_d16
+  ablation_group: decoder_capacity
+  ablation_title: low-capacity decoder width D=16
+  ablation_hypothesis: The original CLIPSeg paper reports a strong capacity effect;
+    small MVTec parts should also suffer.
+  min_component_area: 64
+  reduce_dim: 16
+  n_heads: 4
+- name: ablate-juice-width_d128
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: width_d128
+  ablation_group: decoder_capacity
+  ablation_title: larger decoder width D=128
+  ablation_hypothesis: Increasing decoder width tests whether MVTec LOCO is capacity-limited
+    or overfits at D=64.
+  min_component_area: 64
+  reduce_dim: 128
+  n_heads: 4
+- name: ablate-juice-layers_l3_l5_l7_l9
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: layers_l3_l5_l7_l9
+  ablation_group: multi_layer_features
+  ablation_title: four-layer CLIP feature fusion
+  ablation_hypothesis: Denser multi-layer fusion tests whether additional mid-level
+    CLIP features improve industrial part localization.
+  min_component_area: 64
+  extract_layers: *id001
+  cond_layer: 0
+- name: ablate-juice-layers_l7_l9
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: layers_l7_l9
+  ablation_group: multi_layer_features
+  ablation_title: two-layer CLIP feature fusion
+  ablation_hypothesis: Mid+late fusion should recover some detail while reducing decoder
+    depth.
+  min_component_area: 64
+  extract_layers: *id002
+  cond_layer: 0
+- name: ablate-juice-layers_l3_l6_l9
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: layers_l3_l6_l9
+  ablation_group: multi_layer_features
+  ablation_title: original CLIPSeg layer schedule
+  ablation_hypothesis: Compare the paper's [3,6,9] layer schedule against the current
+    [3,7,9] local default.
+  min_component_area: 64
+  extract_layers: *id003
+  cond_layer: 0
+- name: ablate-juice-cond_mid
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: cond_mid
+  ablation_group: conditional_injection
+  ablation_title: inject condition after one decoder block
+  ablation_hypothesis: Delaying FiLM conditioning tests whether early conditioning
+    is necessary for part-level masks.
+  min_component_area: 64
+  cond_layer: 1
+- name: ablate-juice-cond_late
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: cond_late
+  ablation_group: conditional_injection
+  ablation_title: inject condition late in decoder
+  ablation_hypothesis: Late conditioning should weaken prompt-specific localization
+    if early fusion is important.
+  min_component_area: 64
+  cond_layer: 2
+- name: ablate-juice-heads_1
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: heads_1
+  ablation_group: decoder_attention
+  ablation_title: single-head decoder transformer
+  ablation_hypothesis: Fewer attention heads reduce decoder expressiveness and may
+    hurt multi-part categories.
+  min_component_area: 64
+  n_heads: 1
+- name: ablate-juice-heads_8
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: heads_8
+  ablation_group: decoder_attention
+  ablation_title: eight-head decoder transformer
+  ablation_hypothesis: More heads test whether decoder attention diversity improves
+    fine part boundaries.
+  min_component_area: 64
+  n_heads: 8
+- name: ablate-juice-extra_blocks_1
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: extra_blocks_1
+  ablation_group: decoder_depth
+  ablation_title: one extra decoder transformer block
+  ablation_hypothesis: Extra refinement capacity may improve small object masks after
+    CLIP feature fusion.
+  min_component_area: 64
+  extra_blocks: 1
+- name: ablate-juice-simple_uphead
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: simple_uphead
+  ablation_group: prediction_head
+  ablation_title: simple one-step transposed-conv head
+  ablation_hypothesis: The refined upsampling head should improve boundary detail
+    over the original coarse head.
+  min_component_area: 64
+  complex_trans_conv: false
+- name: ablate-juice-text_only_train
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: text_only_train
+  ablation_group: conditioning
+  ablation_title: train with text prompts only
+  ablation_hypothesis: Text-only CLIPSeg tests whether support masks are necessary
+    for domain-specific LOCO parts.
+  min_component_area: 64
+  mask: text
+  with_visual: false
+  mix: false
+- name: ablate-juice-visual_only_train
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: visual_only_train
+  ablation_group: conditioning
+  ablation_title: train with visual support only
+  ablation_hypothesis: Visual prompting should help when class names are fine-grained
+    or visually ambiguous.
+  min_component_area: 64
+  mask: separate
+  with_visual: true
+  mix: false
+- name: ablate-juice-mixed_fixed_05
+  class_key: juice_bottle
+  experiment_stem: juice
+  dataset: datasets.mvtec_loco_juice.MVTecLocoJuicePromptDataset
+  dataset_config: configs/mvtec_loco_juice/dataset_config.yaml
+  split_file: configs/mvtec_loco_juice/split_seed3407_val20.json
+  ablation_id: mixed_fixed_05
+  ablation_group: conditioning
+  ablation_title: train with fixed 50-50 text/visual mixing
+  ablation_hypothesis: Fixed mixed conditioning separates stochastic text-weight regularization
+    from multimodal conditioning itself.
+  min_component_area: 64
+  mask: text_and_separate
+  with_visual: true
+  mix: false
+  text_weight: 0.5
+- name: ablate-pushpins-base
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: base
+  ablation_group: reference
+  ablation_title: full CLIPSeg-style masked mixed model
+  ablation_hypothesis: Multi-layer CLIP features with FiLM conditioning and refined
+    upsampling should be the strongest default.
+- name: ablate-pushpins-backbone_vit_b32
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: backbone_vit_b32
+  ablation_group: backbone_token_resolution
+  ablation_title: coarser CLIP ViT-B/32 backbone
+  ablation_hypothesis: Lower token resolution should hurt small-part segmentation
+    in MVTec LOCO.
+  version: ViT-B/32
+  trans_conv: 32
+- name: ablate-pushpins-width_d16
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: width_d16
+  ablation_group: decoder_capacity
+  ablation_title: low-capacity decoder width D=16
+  ablation_hypothesis: The original CLIPSeg paper reports a strong capacity effect;
+    small MVTec parts should also suffer.
+  reduce_dim: 16
+  n_heads: 4
+- name: ablate-pushpins-width_d128
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: width_d128
+  ablation_group: decoder_capacity
+  ablation_title: larger decoder width D=128
+  ablation_hypothesis: Increasing decoder width tests whether MVTec LOCO is capacity-limited
+    or overfits at D=64.
+  reduce_dim: 128
+  n_heads: 4
+- name: ablate-pushpins-layers_l3_l5_l7_l9
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: layers_l3_l5_l7_l9
+  ablation_group: multi_layer_features
+  ablation_title: four-layer CLIP feature fusion
+  ablation_hypothesis: Denser multi-layer fusion tests whether additional mid-level
+    CLIP features improve industrial part localization.
+  extract_layers: *id001
+  cond_layer: 0
+- name: ablate-pushpins-layers_l7_l9
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: layers_l7_l9
+  ablation_group: multi_layer_features
+  ablation_title: two-layer CLIP feature fusion
+  ablation_hypothesis: Mid+late fusion should recover some detail while reducing decoder
+    depth.
+  extract_layers: *id002
+  cond_layer: 0
+- name: ablate-pushpins-layers_l3_l6_l9
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: layers_l3_l6_l9
+  ablation_group: multi_layer_features
+  ablation_title: original CLIPSeg layer schedule
+  ablation_hypothesis: Compare the paper's [3,6,9] layer schedule against the current
+    [3,7,9] local default.
+  extract_layers: *id003
+  cond_layer: 0
+- name: ablate-pushpins-cond_mid
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: cond_mid
+  ablation_group: conditional_injection
+  ablation_title: inject condition after one decoder block
+  ablation_hypothesis: Delaying FiLM conditioning tests whether early conditioning
+    is necessary for part-level masks.
+  cond_layer: 1
+- name: ablate-pushpins-cond_late
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: cond_late
+  ablation_group: conditional_injection
+  ablation_title: inject condition late in decoder
+  ablation_hypothesis: Late conditioning should weaken prompt-specific localization
+    if early fusion is important.
+  cond_layer: 2
+- name: ablate-pushpins-heads_1
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: heads_1
+  ablation_group: decoder_attention
+  ablation_title: single-head decoder transformer
+  ablation_hypothesis: Fewer attention heads reduce decoder expressiveness and may
+    hurt multi-part categories.
+  n_heads: 1
+- name: ablate-pushpins-heads_8
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: heads_8
+  ablation_group: decoder_attention
+  ablation_title: eight-head decoder transformer
+  ablation_hypothesis: More heads test whether decoder attention diversity improves
+    fine part boundaries.
+  n_heads: 8
+- name: ablate-pushpins-extra_blocks_1
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: extra_blocks_1
+  ablation_group: decoder_depth
+  ablation_title: one extra decoder transformer block
+  ablation_hypothesis: Extra refinement capacity may improve small object masks after
+    CLIP feature fusion.
+  extra_blocks: 1
+- name: ablate-pushpins-simple_uphead
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: simple_uphead
+  ablation_group: prediction_head
+  ablation_title: simple one-step transposed-conv head
+  ablation_hypothesis: The refined upsampling head should improve boundary detail
+    over the original coarse head.
+  complex_trans_conv: false
+- name: ablate-pushpins-text_only_train
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: text_only_train
+  ablation_group: conditioning
+  ablation_title: train with text prompts only
+  ablation_hypothesis: Text-only CLIPSeg tests whether support masks are necessary
+    for domain-specific LOCO parts.
+  mask: text
+  with_visual: false
+  mix: false
+- name: ablate-pushpins-visual_only_train
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: visual_only_train
+  ablation_group: conditioning
+  ablation_title: train with visual support only
+  ablation_hypothesis: Visual prompting should help when class names are fine-grained
+    or visually ambiguous.
+  mask: separate
+  with_visual: true
+  mix: false
+- name: ablate-pushpins-mixed_fixed_05
+  class_key: pushpins
+  experiment_stem: pushpins
+  dataset: datasets.mvtec_loco_pushpins.MVTecLocoPushpinsPromptDataset
+  dataset_config: configs/mvtec_loco_pushpins/dataset_config.yaml
+  split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+  ablation_id: mixed_fixed_05
+  ablation_group: conditioning
+  ablation_title: train with fixed 50-50 text/visual mixing
+  ablation_hypothesis: Fixed mixed conditioning separates stochastic text-weight regularization
+    from multimodal conditioning itself.
+  mask: text_and_separate
+  with_visual: true
+  mix: false
+  text_weight: 0.5

@@ -1,0 +1,103 @@
+configuration:
+  batch_size: 16
+  optimizer: torch.optim.AdamW
+  lr: 0.0003
+  model: models.clipseg.CLIPDensePredTMasked
+  version: ViT-B/16
+  extract_layers:
+  - 3
+  - 7
+  - 9
+  reduce_dim: 64
+  n_heads: 4
+  cond_layer: 0
+  complex_trans_conv: true
+  extra_blocks: 0
+  lr_scheduler: warmup_cosine
+  warmup: 500
+  max_iterations: 2
+  val_interval: null
+  checkpoint_iterations: null
+  split: train
+  image_size: 352
+  mask: text_and_separate
+  with_visual: true
+  include_empty: true
+  mix: true
+  mix_text_min: 0.2
+  mix_text_max: 0.8
+  prompt: shuffle+
+  loss: losses.mvtec_breakfast_losses.mvtec_breakfast_hybrid_loss
+  amp: true
+test_configuration_common:
+  test_dataset: same_as_training
+  metric: metrics.FixedIntervalMetrics
+  sigmoid: true
+  batch_size: 8
+  split: val
+  max_iterations: 2
+  shuffle: false
+  prompt: fixed
+test_configuration:
+- mask: text
+  name: val_text
+- mask: separate
+  name: val_visual
+- mask: text_and_separate
+  eval_conditioning: mixed
+  eval_text_weight: 0.5
+  name: val_mixed
+columns:
+- name
+- class_key
+- ablation_id
+- ablation_group
+- val_text_fgiou_best
+- val_text_miou_best
+- val_text_fgiou_0.5
+- val_visual_fgiou_best
+- val_visual_miou_best
+- val_visual_fgiou_0.5
+- val_mixed_fgiou_best
+- val_mixed_miou_best
+- val_mixed_fgiou_0.5
+- duration
+- date
+individual_configurations:
+- name: ablate-breakfast-base-smoke
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: base
+  ablation_group: reference
+  ablation_title: full CLIPSeg-style masked mixed model
+  ablation_hypothesis: Multi-layer CLIP features with FiLM conditioning and refined
+    upsampling should be the strongest default.
+- name: ablate-breakfast-backbone_vit_b32-smoke
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: backbone_vit_b32
+  ablation_group: backbone_token_resolution
+  ablation_title: coarser CLIP ViT-B/32 backbone
+  ablation_hypothesis: Lower token resolution should hurt small-part segmentation
+    in MVTec LOCO.
+  version: ViT-B/32
+  trans_conv: 32
+- name: ablate-breakfast-width_d16-smoke
+  class_key: breakfast_box
+  experiment_stem: breakfast
+  dataset: datasets.mvtec_loco_breakfast.MVTecLocoBreakfastPromptDataset
+  dataset_config: configs/mvtec_loco_breakfast/dataset_config.yaml
+  split_file: configs/mvtec_loco_breakfast/split_seed3407_val20.json
+  ablation_id: width_d16
+  ablation_group: decoder_capacity
+  ablation_title: low-capacity decoder width D=16
+  ablation_hypothesis: The original CLIPSeg paper reports a strong capacity effect;
+    small MVTec parts should also suffer.
+  reduce_dim: 16
+  n_heads: 4

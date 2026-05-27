@@ -1,0 +1,50 @@
+dataset_name: mvtec_loco_pushpins
+image_root: MVTec_LOCO_AD_512size/orig_512/pushpins
+mask_root: MVTec_LOCO_AD_seg_all/pushpins
+split_file: configs/mvtec_loco_pushpins/split_seed3407_val20.json
+background:
+  name: background
+  color: [0, 0, 0]
+classes:
+  - class_id: 1
+    name: pushpin
+    prompt: pushpin
+  - class_id: 2
+    name: vertical_divider
+    prompt: vertical divider in the pushpins box
+
+# Color palettes observed in pushpins masks.
+# They are used as a prior; final class assignment is decided by component geometry.
+pushpin_palette:
+  - [207, 149, 84]
+  - [112, 142, 18]
+  - [254, 8, 23]
+  - [117, 198, 203]
+  - [204, 241, 227]
+  - [254, 52, 116]
+  - [230, 192, 37]
+  - [74, 127, 0]
+  - [241, 80, 68]
+  - [161, 31, 204]
+  - [20, 215, 125]
+  - [2, 81, 216]
+  - [4, 41, 68]
+  - [24, 240, 129]
+  - [202, 24, 214]
+vertical_divider_palette:
+  - [127, 252, 61]
+  - [109, 177, 163]
+  - [144, 61, 115]
+  - [241, 61, 36]
+  - [17, 235, 168]
+  - [58, 198, 140]
+  - [131, 79, 97]
+  - [21, 3, 142]
+  - [40, 10, 159]
+  - [14, 175, 77]
+
+vertical_rule:
+  max_width: 8
+  min_height: 40
+  min_aspect_ratio: 6.0
+  min_area: 120

@@ -1,0 +1,96 @@
+{
+  "schema": "pushpins_logic_rules_v1",
+  "dataset_key": "pushpins",
+  "dataset_config_path": "configs/mvtec_loco_pushpins/dataset_config.yaml",
+  "quantiles": {
+    "area_low": 0.05,
+    "area_high": 0.95,
+    "position_low": 0.01,
+    "position_high": 0.99,
+    "component_low": 0.05,
+    "component_high": 0.95
+  },
+  "part_prompts": {
+    "pushpin": "pushpin",
+    "vertical_divider": "vertical divider in the pushpins box"
+  },
+  "part_colors": {},
+  "part_rules": {
+    "pushpin": {
+      "required": true
+    },
+    "vertical_divider": {
+      "required": false
+    }
+  },
+  "layout_rules": {},
+  "relation_rules": {},
+  "appearance_rules": {},
+  "meta_rules": {
+    "required_always": [
+      "pushpin"
+    ],
+    "grid_anchors": {
+      "pushpin_rows": [
+        0.13588985800743103,
+        0.30807211995124817,
+        0.4675011932849884
+      ],
+      "pushpin_cols": [
+        0.1299230009317398,
+        0.3100542426109314,
+        0.4965609312057495,
+        0.6814852356910706,
+        0.8601176738739014
+      ],
+      "divider_rows": [
+        0.1270626038312912,
+        0.2999058663845062,
+        0.4719180166721344
+      ],
+      "divider_cols": [
+        0.21428176760673523,
+        0.40427350997924805,
+        0.5914126038551331,
+        0.7813909649848938
+      ]
+    },
+    "grid_tolerances": {
+      "pushpin_row": 0.09,
+      "pushpin_col": 0.09,
+      "divider_row": 0.1,
+      "divider_col": 0.06
+    },
+    "grid_fill_rules": {
+      "pushpin_low_cell_fill_threshold": 0.06,
+      "pushpin_high_cell_fill_threshold": 0.16,
+      "pushpin_cell_fill_ratio_range": {
+        "min": 0.03378745287656784,
+        "max": 0.13889050364494324,
+        "median": 0.06928294897079468,
+        "mean": 0.07445843517780304,
+        "std": 0.013736954890191555,
+        "count": 8685
+      },
+      "allowed_low_cell_count": 0,
+      "allowed_high_cell_count": 0
+    }
+  },
+  "scoring": {
+    "weights": {
+      "presence": 3.0,
+      "count": 2.5,
+      "area": 1.5,
+      "layout": 2.0,
+      "relation": 2.0,
+      "appearance": 2.0,
+      "meta": 3.0
+    },
+    "hard_failure_prefixes": [
+      "presence::pushpin",
+      "meta::pushpin_grid_complete"
+    ],
+    "score_threshold": 0.5
+  },
+  "sample_count": 579
+}
